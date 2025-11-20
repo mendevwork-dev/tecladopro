@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acesso ao Aluno | Geovana Mendes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>body { font-family: 'Inter', sans-serif; background-color: #111827; color: white; }</style>
+</head>
+<body class="h-screen flex items-center justify-center bg-[url('https://images.unsplash.com/photo-1520523297059-ad5ee540455d?q=80&w=2940&auto=format&fit=crop')] bg-cover bg-center">
+    
+    <div class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+
+    <div class="relative z-10 w-full max-w-md bg-gray-900 p-8 rounded-xl shadow-2xl border border-gray-700">
+        <div class="text-center mb-8">
+            <h2 class="text-3xl font-bold text-blue-400">Área do Aluno</h2>
+            <p class="text-gray-400 mt-2">TecladoPro - Geovana Mendes</p>
+        </div>
+
+        <div class="flex bg-gray-800 rounded-lg p-1 mb-6">
+            <button id="tab-login" onclick="switchTab('login')" class="flex-1 py-2 text-sm font-bold rounded-md bg-blue-600 text-white transition-all">ENTRAR</button>
+            <button id="tab-register" onclick="switchTab('register')" class="flex-1 py-2 text-sm font-bold rounded-md text-gray-400 hover:text-white transition-all">CRIAR CONTA</button>
+        </div>
+
+        <form id="auth-form" onsubmit="handleAuth(event)">
+            
+            <div id="name-field" class="hidden mb-4 transition-all">
+                <label class="block text-xs font-bold text-gray-400 mb-1 uppercase">Nome Completo</label>
+                <input type="text" id="input-name" class="w-full p-3 bg-gray-800 rounded border border-gray-600 focus:border-blue-500 outline-none text-white">
+            </div>
+
+            <div class="mb-4">
+                <label class="block text-xs font-bold text-gray-400 mb-1 uppercase">E-mail</label>
+                <input type="email" id="input-email" required class="w-full p-3 bg-gray-800 rounded border border-gray-600 focus:border-blue-500 outline-none text-white">
+            </div>
+
+            <div class="mb-6">
+                <label class="block text-xs font-bold text-gray-400 mb-1 uppercase">Senha</label>
+                <input type="password" id="input-password" required minlength="6" class="w-full p-3 bg-gray-800 rounded border border-gray-600 focus:border-blue-500 outline-none text-white">
+            </div>
+
+            <button type="submit" id="btn-submit" class="w-full bg-green-500 hover:bg-green-600 text-gray-900 font-bold py-3 rounded-lg transition-transform transform hover:scale-105 shadow-lg shadow-green-500/30">
+                ACESSAR PLATAFORMA
+            </button>
+        </form>
+        
+        <div class="mt-6 text-center">
+            <a href="index.html" class="text-sm text-gray-500 hover:text-gray-300 underline">Voltar para a página inicial</a>
+        </div>
+    </div>
+
+    <script>
+        // Estado atual (Login ou Cadastro)
+        let isLoginMode = true;
+
+        // Função para trocar as abas
+        function switchTab(mode) {
+            isLoginMode = mode === 'login';
+            const btnLogin = document.getElementById('tab-login');
+            const btnRegister = document.getElementById('tab-register');
+            const nameField = document.getElementById('name-field');
+            const submitBtn = document.getElementById('btn-submit');
+            const inputName = document.getElementById('input-name');
+
+            if(isLoginMode) {
+                // Modo Login
+                btnLogin.className = "flex-1 py-2 text-sm font-bold rounded-md bg-blue-600 text-white transition-all";
+                btnRegister.className = "flex-1 py-2 text-sm font-bold rounded-md text-gray-400 hover:text-white transition-all";
+                nameField.classList.add('hidden');
+                submitBtn.innerText = "ACESSAR PLATAFORMA";
+                inputName.removeAttribute('required');
+            } else {
+                // Modo Cadastro
+                btnRegister.className = "flex-1 py-2 text-sm font-bold rounded-md bg-blue-600 text-white transition-all";
+                btnLogin.className = "flex-1 py-2 text-sm font-bold rounded-md text-gray-400 hover:text-white transition-all";
+                nameField.classList.remove('hidden');
+                submitBtn.innerText = "CRIAR MINHA CONTA";
+                inputName.setAttribute('required', 'true');
+            }
+        }
+
+        // Lógica de Autenticação (LocalStorage)
+        function handleAuth(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('input-email').value.toLowerCase(); // Salva minusculo pra evitar erro
+            const password = document.getElementById('input-password').value;
+            const name = document.getElementById('input-name').value;
+            
+            if (isLoginMode) {
+                // --- LÓGICA DE LOGIN ---
+                // Busca o usuário salvo com esse email
+                const storedUser = localStorage.getItem('user_' + email);
+                
+                if (!storedUser) {
+                    Swal.fire({ icon: 'error', title: 'Erro', text: 'E-mail não encontrado. Crie uma conta!', background: '#1f2937', color: '#fff' });
+                    return;
+                }
+
+                const userData = JSON.parse(storedUser);
+
+                if (userData.password === password) {
+                    // Senha correta! Salva a sessão
+                    localStorage.setItem('session_logged_in', 'true');
+                    localStorage.setItem('session_user_name', userData.name);
+                    
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Bem-vindo(a)!',
+                        text: 'Redirecionando para a área de membros...',
+                        timer: 1500,
+                        showConfirmButton: false,
+                        background: '#1f2937', color: '#fff'
+                    }).then(() => {
+                        window.location.href = 'dashboard.html';
+                    });
+                } else {
+                    Swal.fire({ icon: 'error', title: 'Erro', text: 'Senha incorreta.', background: '#1f2937', color: '#fff' });
+                }
+
+            } else {
+                // --- LÓGICA DE CADASTRO ---
+                // Verifica se já existe
+                if (localStorage.getItem('user_' + email)) {
+                    Swal.fire({ icon: 'warning', title: 'Atenção', text: 'Este e-mail já possui cadastro.', background: '#1f2937', color: '#fff' });
+                    return;
+                }
+
+                // Salva o novo usuário
+                const newUser = { name: name, email: email, password: password };
+                localStorage.setItem('user_' + email, JSON.stringify(newUser));
+                
+                // Já loga o usuário automaticamente
+                localStorage.setItem('session_logged_in', 'true');
+                localStorage.setItem('session_user_name', name);
+
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Conta Criada!',
+                    text: 'Seu acesso foi liberado com sucesso.',
+                    background: '#1f2937', color: '#fff'
+                }).then(() => {
+                    window.location.href = 'dashboard.html';
+                });
+            }
+        }
+    </script>
+</body>
+</html>

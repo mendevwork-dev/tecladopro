@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TecladoPro | Geovana Mendes - Do Zero à Performance</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111827; /* bg-gray-900 */
+            color: #f3f4f6; /* text-gray-100 */
+            scroll-behavior: smooth;
+        }
+        .backdrop-blur-sm {
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+        }
+        .hero-background {
+            background-image: url('https://images.unsplash.com/photo-1520523297059-ad5ee540455d?q=80&w=2940&auto=format&fit=crop'); 
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        /* Estilo para inputs focados */
+        input:focus, select:focus {
+            outline: none;
+            border-color: #60a5fa; /* blue-400 */
+            box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.3);
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="bg-gray-900/80 backdrop-blur-sm fixed w-full z-50 top-0 border-b border-gray-700/50">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="#" class="flex items-center text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">
+                    <span class="mr-2 text-blue-400">
+                         <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6a3 3 0 0 1-3 3 3 3 0 0 1-3-3zm0 0a3 3 0 0 0 3 3h1m-1-6a3 3 0 0 0-3 3m3-3V9m0 6v3m6-9H6a3 3 0 0 0-3 3v6a3 3 0 0 0 3 3h12a3 3 0 0 0 3-3V9a3 3 0 0 0-3-3z"></path></svg>
+                    </span>
+                    Geovana Mendes
+                </a>
+                
+                <div class="hidden md:flex space-x-6 items-center">
+                    <a href="#sobre" class="text-gray-300 hover:text-white transition-colors">A Professora</a>
+                    <a href="#modulos" class="text-gray-300 hover:text-white transition-colors">Módulos</a>
+                    <a href="#depoimentos" class="text-gray-300 hover:text-white transition-colors">Depoimentos</a>
+                    <a href="login.html" class="text-blue-400 font-semibold hover:text-blue-300 transition-colors">Área do Aluno</a>
+                </div>
+                
+                <a href="#inscricao-sidebar" class="hidden md:block bg-green-400 hover:bg-green-500 text-gray-900 font-bold px-5 py-2 rounded-lg transition-colors shadow-lg shadow-green-400/30">
+                    Quero Começar!
+                </a>
+                
+                <button id="menu-btn" class="md:hidden text-gray-300 hover:text-white">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </nav>
+        
+        <div id="mobile-menu" class="hidden md:hidden bg-gray-800 border-t border-gray-700">
+            <a href="#sobre" class="block px-4 py-3 text-gray-300 hover:bg-gray-700">A Professora</a>
+            <a href="#modulos" class="block px-4 py-3 text-gray-300 hover:bg-gray-700">Módulos</a>
+            <a href="login.html" class="block px-4 py-3 text-blue-400 font-bold hover:bg-gray-700">Área do Aluno (Login)</a>
+            <a href="#inscricao-sidebar" class="block px-4 py-3 m-2 bg-green-400 hover:bg-green-500 text-gray-900 text-center rounded-lg font-bold">
+                Quero Começar!
+            </a>
+        </div>
+    </header>
+
+    <main>
+
+        <section id="hero" class="pt-32 pb-20 text-center hero-background relative">
+            <div class="absolute inset-0 bg-black/60"></div>
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <span class="inline-block bg-blue-500/10 text-blue-300 text-sm font-semibold px-4 py-1 rounded-full mb-4">
+                    O método testado por +1.000 alunos
+                </span>
+                
+                <h1 class="text-4xl md:text-6xl font-extrabold mb-5 tracking-tight text-white">
+                    Domine o Teclado do <span class="text-blue-400">Zero ao Profissional</span>
+                    com Geovana Mendes
+                </h1>
+                
+                <p class="text-lg md:text-xl text-gray-300 max-w-2xl mx-auto mb-8">
+                    Aprenda harmonia, técnica, improvisação e tudo que você precisa para tocar suas músicas favoritas e criar seus próprios arranjos.
+                </p>
+                
+                <a href="#inscricao-sidebar" class="inline-block bg-green-400 hover:bg-green-500 text-gray-900 font-bold px-10 py-4 rounded-lg text-lg transition-colors shadow-xl shadow-green-400/30 transform hover:scale-105">
+                    GARANTIR MINHA VAGA AGORA
+                </a>
+
+                 <div class="mt-6 flex justify-center">
+                    <a href="https://wa.me/5571999999999?text=Olá,%20Geovana!%20Tenho%20interesse%20em%20aulas%20de%20teclado%20a%20domicílio%20em%20Salvador-BA." 
+                       target="_blank" 
+                       class="inline-flex items-center bg-gray-900/70 hover:bg-gray-800 border border-gray-600/50 text-white px-6 py-2 rounded-full font-medium text-sm transition-colors backdrop-blur-sm shadow-lg">
+                        <svg class="w-5 h-5 mr-2 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                        Aulas a Domicílio em Salvador
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 mt-20">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+                
+                <div class="lg:col-span-2 space-y-20">
+
+                    <section id="sobre">
+                        <div class="grid md:grid-cols-2 gap-12 items-center">
+                            <img src="https://placehold.co/500x500/374151/e5e7eb?text=Geovana+Mendes" alt="Geovana Mendes" class="rounded-lg shadow-2xl aspect-square object-cover">
+                            <div>
+                                <h2 class="text-3xl md:text-4xl font-bold mb-4">Sobre a sua Mentora</h2>
+                                <h3 class="text-2xl font-semibold text-blue-400 mb-6">Geovana Mendes</h3>
+                                <p class="text-gray-300 mb-4 text-lg leading-relaxed">
+                                    Professora e musicista profissional há mais de 10 anos. Minha paixão é descomplicar o aprendizado do teclado e inspirar novos talentos.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <section id="modulos">
+                        <h2 class="text-3xl md:text-4xl font-bold text-center mb-16">O que você vai dominar?</h2>
+                        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                            <div class="bg-gray-800/50 p-6 rounded-xl shadow-lg border border-blue-400/30 hover:border-blue-400 transition-all">
+                                <h3 class="text-xl font-semibold mb-2 text-blue-300">1. Fundamentos</h3>
+                                <p class="text-gray-400 text-sm">Harmonia, acordes e escalas.</p>
+                            </div>
+                            <div class="bg-gray-800/50 p-6 rounded-xl shadow-lg border border-blue-400/30 hover:border-blue-400 transition-all">
+                                <h3 class="text-xl font-semibold mb-2 text-blue-300">2. Técnica</h3>
+                                <p class="text-gray-400 text-sm">Independência e agilidade.</p>
+                            </div>
+                            <div class="bg-gray-800/50 p-6 rounded-xl shadow-lg border border-blue-400/30 hover:border-blue-400 transition-all">
+                                <h3 class="text-xl font-semibold mb-2 text-blue-300">3. Improvisação</h3>
+                                <p class="text-gray-400 text-sm">Crie seus solos e arranjos.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="depoimentos">
+                        <h2 class="text-3xl md:text-4xl font-bold text-center mb-16">O que dizem</h2>
+                        <div class="bg-gray-800 p-6 rounded-lg shadow-lg border border-gray-700">
+                            <p class="text-lg italic text-gray-300">"Comecei do absoluto zero e hoje toco na igreja. O método é direto ao ponto!"</p>
+                            <p class="mt-4 font-bold text-blue-400">- João Silva</p>
+                        </div>
+                    </section>
+                </div> 
+                
+                <div class="lg:col-span-1">
+                    <div class="sticky top-24 space-y-6">
+
+                        <div id="inscricao-sidebar" class="bg-gray-800 rounded-xl border border-blue-500 p-6 shadow-2xl relative overflow-hidden">
+                            
+                            <div class="absolute top-0 right-0 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-bl-lg">OFERTA LIMITADA</div>
+
+                            <h2 class="text-2xl font-bold mb-2 text-center">Finalize sua Inscrição</h2>
+                            
+                            <div class="my-6 text-center bg-gray-900/50 p-4 rounded-lg border border-gray-700">
+                                <p class="text-gray-400 text-sm mb-1">Plano Vitalício Completo</p>
+                                <div class="flex justify-center items-baseline gap-1">
+                                    <span class="text-sm text-gray-500 line-through">R$ 1.200</span>
+                                    <span class="text-4xl font-extrabold text-white">R$ 989</span>
+                                </div>
+                                <p class="text-green-400 text-sm font-semibold mt-1">ou 12x de R$ 98,90</p>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2 mb-6 bg-gray-700 p-1 rounded-lg">
+                                <div class="w-full py-2 rounded-md font-medium text-sm text-center bg-green-400 text-gray-900 shadow-md cursor-default">
+                                    Criar Conta
+                                </div>
+                                <a href="login.html" class="w-full py-2 rounded-md font-medium text-sm text-center text-gray-300 hover:text-white hover:bg-gray-600 transition-all">
+                                    Já sou aluno
+                                </a>
+                            </div>
+
+                            <form id="checkout-form" onsubmit="handleCheckout(event)">
+                                
+                                <div class="space-y-4 mb-6">
+                                    <div>
+                                        <label class="block text-gray-300 text-xs font-bold mb-1 uppercase">Nome Completo</label>
+                                        <input type="text" id="input-name" required class="w-full p-3 rounded bg-gray-900 border border-gray-600 text-white placeholder-gray-500" placeholder="Seu nome">
+                                    </div>
+                                    
+                                    <div>
+                                        <label class="block text-gray-300 text-xs font-bold mb-1 uppercase">Sua Idade</label>
+                                        <input type="number" id="input-age" required min="5" max="100" class="w-full p-3 rounded bg-gray-900 border border-gray-600 text-white placeholder-gray-500" placeholder="Ex: 25">
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-gray-300 text-xs font-bold mb-1 uppercase">E-mail (Será seu login)</label>
+                                        <input type="email" id="input-email" required class="w-full p-3 rounded bg-gray-900 border border-gray-600 text-white placeholder-gray-500" placeholder="seu@email.com">
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-gray-300 text-xs font-bold mb-1 uppercase">Crie uma Senha</label>
+                                        <input type="password" id="input-password" required minlength="6" class="w-full p-3 rounded bg-gray-900 border border-gray-600 text-white placeholder-gray-500" placeholder="********">
+                                    </div>
+                                </div>
+
+                                <hr class="border-gray-700 mb-6">
+
+                                <p class="block text-gray-300 text-sm font-bold mb-3 uppercase">Forma de Pagamento</p>
+                                <div class="grid grid-cols-2 gap-3 mb-4">
+                                    <button type="button" id="btn-pay-card" onclick="selectPayment('card')" class="flex items-center justify-center gap-2 w-full bg-gray-700 text-white px-4 py-3 rounded-lg border-2 border-blue-500 font-bold transition-all shadow-[0_0_15px_rgba(59,130,246,0.3)]">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
+                                        Cartão
+                                    </button>
+                                    <button type="button" id="btn-pay-pix" onclick="selectPayment('pix')" class="flex items-center justify-center gap-2 w-full bg-gray-700 text-gray-400 px-4 py-3 rounded-lg border-2 border-transparent hover:bg-gray-600 transition-all">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                                        PIX
+                                    </button>
+                                </div>
+
+                                <div id="payment-area" class="mb-6 min-h-[200px]">
+                                    
+                                    <div id="form-card" class="fade-in space-y-3">
+                                        <div><input type="text" id="card-number" maxlength="19" class="w-full p-3 rounded bg-gray-900 border border-gray-600 text-white placeholder-gray-500" placeholder="Número do Cartão"></div>
+                                        <div><input type="text" id="card-holder" class="w-full p-3 rounded bg-gray-900 border border-gray-600 text-white placeholder-gray-500 uppercase" placeholder="Nome no Cartão"></div>
+                                        <div class="grid grid-cols-2 gap-3">
+                                            <input type="text" id="card-expiry" maxlength="5" class="w-full p-3 rounded bg-gray-900 border border-gray-600 text-white placeholder-gray-500" placeholder="MM/AA">
+                                            <input type="text" id="card-cvv" maxlength="3" class="w-full p-3 rounded bg-gray-900 border border-gray-600 text-white placeholder-gray-500" placeholder="CVV">
+                                        </div>
+                                    </div>
+
+                                    <div id="form-pix" class="hidden fade-in text-center bg-white p-4 rounded-lg">
+                                        <p class="text-gray-800 font-bold mb-2">Escaneie o QR Code</p>
+                                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=mendevwork@gmail.com" alt="QR Code PIX" class="mx-auto mb-3 border-4 border-gray-200 rounded">
+                                        <p class="text-xs text-gray-500 mb-1">Chave E-mail:</p>
+                                        <div class="flex items-center gap-2 bg-gray-100 p-2 rounded border border-gray-300">
+                                            <input type="text" value="mendevwork@gmail.com" readonly class="bg-transparent text-gray-800 text-sm w-full text-center font-mono" id="pix-key">
+                                            <button type="button" onclick="copyPix()" class="bg-blue-500 hover:bg-blue-600 text-white p-1 rounded">
+                                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                                            </button>
+                                        </div>
+                                        <p class="text-xs text-green-600 mt-2 font-semibold">Liberação rápida via WhatsApp</p>
+                                    </div>
+                                </div>
+
+                                <button type="submit" id="btn-submit" class="w-full bg-green-500 hover:bg-green-400 text-gray-900 font-extrabold px-6 py-4 rounded-lg text-lg transition-all shadow-lg shadow-green-500/40 hover:shadow-green-500/60 flex justify-center items-center">
+                                    <span>FINALIZAR INSCRIÇÃO</span>
+                                </button>
+                                
+                                <p class="text-center text-xs text-gray-500 mt-4 flex justify-center items-center gap-1">
+                                    <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"></path></svg>
+                                    Ambiente 100% Seguro
+                                </p>
+
+                            </form>
+                        </div>
+
+                        <div class="bg-gray-800 rounded-xl border border-gray-700 p-5 shadow-lg">
+                            <h3 class="text-md font-bold mb-3 text-white">O que está incluso:</h3>
+                            <ul class="space-y-2 text-sm text-gray-300">
+                                <li class="flex items-center"><span class="text-green-400 mr-2">✓</span> Acesso vitalício</li>
+                                <li class="flex items-center"><span class="text-green-400 mr-2">✓</span> Suporte da Geovana</li>
+                                <li class="flex items-center"><span class="text-green-400 mr-2">✓</span> Grupo VIP</li>
+                                <li class="flex items-center"><span class="text-green-400 mr-2">✓</span> Certificado Incluso</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div> 
+            </div>
+        </div>
+    </main>
+    
+    <footer class="border-t border-gray-700/50 mt-20 bg-gray-900">
+        <div class="container mx-auto px-4 py-10 text-center text-gray-500">
+            <p>&copy; 2025 TecladoPro - Geovana Mendes.</p>
+        </div>
+    </footer>
+
+    <script>
+        let currentPayment = 'card';
+
+        // Alternar Pagamento Visualmente
+        function selectPayment(method) {
+            currentPayment = method;
+            const btnCard = document.getElementById('btn-pay-card');
+            const btnPix = document.getElementById('btn-pay-pix');
+            const formCard = document.getElementById('form-card');
+            const formPix = document.getElementById('form-pix');
+
+            if(method === 'card') {
+                btnCard.classList.replace('text-gray-400', 'text-white');
+                btnCard.classList.add('border-blue-500', 'shadow-[0_0_15px_rgba(59,130,246,0.3)]');
+                btnPix.classList.replace('text-white', 'text-gray-400');
+                btnPix.classList.remove('border-blue-500', 'shadow-[0_0_15px_rgba(59,130,246,0.3)]');
+                formCard.classList.remove('hidden');
+                formPix.classList.add('hidden');
+            } else {
+                btnPix.classList.replace('text-gray-400', 'text-white');
+                btnPix.classList.add('border-blue-500', 'shadow-[0_0_15px_rgba(59,130,246,0.3)]');
+                btnCard.classList.replace('text-white', 'text-gray-400');
+                btnCard.classList.remove('border-blue-500', 'shadow-[0_0_15px_rgba(59,130,246,0.3)]');
+                formPix.classList.remove('hidden');
+                formCard.classList.add('hidden');
+            }
+        }
+
+        // Formatar Cartão (Máscaras)
+        document.getElementById('card-number').addEventListener('input', function (e) {
+            e.target.value = e.target.value.replace(/\D/g, '').replace(/(\d{4})/g, '$1 ').trim();
+        });
+        document.getElementById('card-expiry').addEventListener('input', function (e) {
+            let v = e.target.value.replace(/\D/g, '');
+            if (v.length >= 2) v = v.substring(0, 2) + '/' + v.substring(2, 4);
+            e.target.value = v;
+        });
+
+        // Copiar PIX
+        function copyPix() {
+            const pixKey = document.getElementById('pix-key');
+            navigator.clipboard.writeText(pixKey.value);
+            Swal.fire({
+                toast: true, position: 'top-end', showConfirmButton: false, timer: 2000,
+                icon: 'success', title: 'Chave copiada!', background: '#1f2937', color: '#fff'
+            });
+        }
+
+        // Lógica de Checkout (Cadastro + "Pagamento")
+        function handleCheckout(e) {
+            e.preventDefault();
+            
+            const btn = document.getElementById('btn-submit');
+            const originalText = btn.innerHTML;
+            
+            // 1. Capturar dados
+            const name = document.getElementById('input-name').value;
+            const email = document.getElementById('input-email').value;
+            const password = document.getElementById('input-password').value;
+
+            // Validação Simples do Cartão
+            if (currentPayment === 'card' && document.getElementById('card-number').value.length < 16) {
+                Swal.fire({ icon: 'error', title: 'Erro', text: 'Número do cartão inválido.', background: '#1f2937', color: '#fff' });
+                return;
+            }
+
+            // 2. Estado de Carregamento
+            btn.disabled = true;
+            btn.innerHTML = `Processando...`;
+
+            setTimeout(() => {
+                btn.disabled = false;
+                btn.innerHTML = originalText;
+
+                // 3. SALVAR USUÁRIO NO "BANCO" (LocalStorage)
+                // Isso garante que o login funcione depois
+                const newUser = { name: name, email: email.toLowerCase(), password: password };
+                localStorage.setItem('user_' + email.toLowerCase(), JSON.stringify(newUser));
+                
+                // Salva sessão ativa também (já loga o usuário)
+                localStorage.setItem('session_logged_in', 'true');
+                localStorage.setItem('session_user_name', name);
+
+                // 4. Decisão baseada no Pagamento
+                if (currentPayment === 'pix') {
+                    // Fluxo PIX com WhatsApp
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Pedido Realizado!',
+                        html: `
+                            <p class="mb-4 text-gray-300">Seu cadastro foi salvo. Agora finalize o pagamento.</p>
+                            <div class="bg-gray-700 p-3 rounded mb-4 text-left">
+                                <p class="text-yellow-400 font-bold text-sm uppercase mb-1">⚠️ Passo Final Obrigatório:</p>
+                                <p class="text-sm text-white">Envie o comprovante para nosso WhatsApp para liberarmos seu acesso imediatamente.</p>
+                            </div>
+                            <a href="https://wa.me/5571999999999?text=Olá+Geovana,+fiz+meu+cadastro+no+curso+e+enviei+o+pix.+Email:+${email}" 
+                               target="_blank" 
+                               class="flex items-center justify-center gap-2 w-full bg-green-500 hover:bg-green-600 text-white p-3 rounded-lg font-bold transition-colors">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.017-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+                                Enviar Comprovante no WhatsApp
+                            </a>
+                        `,
+                        background: '#1f2937', color: '#fff', showConfirmButton: false
+                    });
+                } else {
+                    // Fluxo Cartão (Sucesso Direto)
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Pagamento Aprovado!',
+                        text: 'Sua inscrição foi confirmada. Você será redirecionado.',
+                        background: '#1f2937', color: '#fff', timer: 2000, showConfirmButton: false
+                    }).then(() => {
+                        window.location.href = 'dashboard.html';
+                    });
+                }
+            }, 2000);
+        }
+
+        // Menu Mobile Toggle
+        document.getElementById('menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>
